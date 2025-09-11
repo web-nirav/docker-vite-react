@@ -1,0 +1,19 @@
+name: CI - Vite React Docker
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build test image
+        run: docker build -t niravprajapati/vite-react -f ./Dockerfile.dev .
+
+      - name: Run test
+        run: docker run -e CI=true niravprajapati/vite-react npm test
